@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }} | {{ site.title }}</title>
+  <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="{{ "/" | relative_url }}" class="logo">⚡ TCC Feed</a>
+      <nav>
+        <a href="{{ "/" | relative_url }}" class="active">Feed</a>
+        <a href="#">Tags</a>
+        <a href="#">Top</a>
+        <a href="https://github.com/Technical-Creators-Club" target="_blank">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-widget">
+        <h3>Topics</h3>
+        <a href="#" class="tag">tools</a>
+        <a href="#" class="tag">tutorial</a>
+        <a href="#" class="tag">open-source</a>
+        <a href="#" class="tag">career</a>
+        <a href="#" class="tag">ai</a>
+        <a href="#" class="tag">devops</a>
+        <a href="#" class="tag">frontend</a>
+        <a href="#" class="tag">backend</a>
+      </div>
+      <div class="sidebar-widget">
+        <h3>Community</h3>
+        <p style="font-size:0.85rem;color:#6b7280;">24 members · 40+ posts · Since 2024</p>
+        <a href="https://github.com/Technical-Creators-Club" class="join-btn" target="_blank">Join on GitHub →</a>
+      </div>
+    </aside>
+    <main class="feed-main">{{ content }}</main>
+  </div>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© Technical Creators Club</p>
+    </div>
+  </footer>
+</body>
+</html>

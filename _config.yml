@@ -1,0 +1,8 @@
+title: Technical Creators Club — Feed
+description: The social dev feed for Technical Creators community
+baseurl: "/site-concept-feed"
+url: "https://technical-creators-club.github.io"
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag

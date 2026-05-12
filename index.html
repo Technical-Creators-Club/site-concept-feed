@@ -1,0 +1,88 @@
+---
+layout: default
+title: Feed
+---
+
+<div class="feed-item">
+  <div class="feed-meta">
+    <div class="feed-avatar">V</div>
+    <div>
+      <div class="feed-author">Valeras Narbutas</div>
+      <div class="feed-date">May 12, 2025 · 8 min read</div>
+    </div>
+    <div class="feed-tags">
+      <span class="feed-tag">playwright</span>
+      <span class="feed-tag">testing</span>
+    </div>
+  </div>
+  <h2><a href="#">Setting Up Playwright E2E Tests in a Jekyll Site — and Why Every Project Needs Them</a></h2>
+  <p>E2E tests sound scary, but with Playwright they're surprisingly approachable. Here's exactly how we added them to this community blog — including the two intentionally failing tests we left as exercises for contributors.</p>
+  <div class="feed-footer">
+    <span class="feed-action">❤️ 14 reactions</span>
+    <span class="feed-action">💬 5 comments</span>
+    <span class="feed-action">🔖 Save</span>
+  </div>
+</div>
+
+<div class="feed-item">
+  <div class="feed-meta">
+    <div class="feed-avatar">S</div>
+    <div>
+      <div class="feed-author">Sara Kowalski</div>
+      <div class="feed-date">Apr 28, 2025 · 5 min read</div>
+    </div>
+    <div class="feed-tags">
+      <span class="feed-tag">open-source</span>
+    </div>
+  </div>
+  <h2><a href="#">Your First Open Source Contribution: A Real-World Walkthrough</a></h2>
+  <p>I remember how intimidating it felt to open a PR in a repo I didn't own. Here's the step-by-step process I wish someone had shown me on day one — including how to write a commit message that won't embarrass you.</p>
+  <div class="feed-footer">
+    <span class="feed-action">❤️ 31 reactions</span>
+    <span class="feed-action">💬 12 comments</span>
+    <span class="feed-action">🔖 Save</span>
+  </div>
+</div>
+
+<div class="feed-item">
+  <div class="feed-meta">
+    <div class="feed-avatar">A</div>
+    <div>
+      <div class="feed-author">Alex Mercer</div>
+      <div class="feed-date">Apr 14, 2025 · 6 min read</div>
+    </div>
+    <div class="feed-tags">
+      <span class="feed-tag">tools</span>
+      <span class="feed-tag">dx</span>
+    </div>
+  </div>
+  <h2><a href="#">Top Developer Tools in 2025 — Picked by the Community</a></h2>
+  <p>We surveyed our members: what tools actually made you a better developer this year? The answers might surprise you — a few classics held strong, and some new entries came out of nowhere.</p>
+  <div class="feed-footer">
+    <span class="feed-action">❤️ 22 reactions</span>
+    <span class="feed-action">💬 8 comments</span>
+    <span class="feed-action">🔖 Save</span>
+  </div>
+</div>
+
+{% for post in site.posts limit:3 %}
+<div class="feed-item">
+  <div class="feed-meta">
+    <div class="feed-avatar">T</div>
+    <div>
+      <div class="feed-author">TCC Member</div>
+      <div class="feed-date">{{ post.date | date: "%b %d, %Y" }}</div>
+    </div>
+    {% if post.categories %}
+    <div class="feed-tags"><span class="feed-tag">{{ post.categories | first }}</span></div>
+    {% endif %}
+  </div>
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+  <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>
+  <div class="feed-footer">
+    <span class="feed-action">❤️ React</span>
+    <span class="feed-action">💬 Comment</span>
+    <span class="feed-action">🔖 Save</span>
+  </div>
+</div>
+{% endfor %}
